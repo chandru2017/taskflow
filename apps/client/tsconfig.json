@@ -10,7 +10,6 @@
         "jsx": "react-jsx",
         "noEmit": true,
         "types": ["vite/client"],
-        "ignoreDeprecations": "6.0",
         "paths": {
             "@/*": ["./src/*"]
         }

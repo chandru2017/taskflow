@@ -1,28 +1,31 @@
 import express, { type Express } from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
-import { registerHealthRoutes } from './routes/health.js';
+import { apiRouter } from './routes/index.js';
+import { requestLogger } from './middleware/requestLogger.js';
+import { apiRateLimiter } from './middleware/rateLimiter.js';
 
 export const createApp = (): Express => {
     const app = express();
-    const apiRouter = express.Router();
 
     app.disable('x-powered-by');
+
+    app.use(helmet());
+
+    app.use(
+        cors({
+            origin: env.clientOrigin,
+            credentials: true,
+        }),
+    );
+
     app.use(express.json());
-    app.use((req, res, next) => {
-        const origin = req.headers.origin;
+    app.use(requestLogger);
 
-        if (origin === env.clientOrigin) {
-            res.setHeader('Access-Control-Allow-Origin', env.clientOrigin);
-            res.setHeader('Vary', 'Origin');
-        }
-
-        next();
-    });
-
-    registerHealthRoutes(apiRouter);
-    app.use('/api', apiRouter);
+    app.use('/api', apiRateLimiter, apiRouter);
     app.use(notFoundHandler);
     app.use(errorHandler);
 

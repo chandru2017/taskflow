@@ -1,21 +1,24 @@
 import 'dotenv/config';
+import { z } from 'zod';
 
-type Environment = {
-    port: number;
-    clientOrigin: string;
-};
+const envSchema = z.object({
+    PORT: z.coerce.number().int().min(1).max(65535).default(3001),
 
-const parsePort = (value: string | undefined) => {
-    const port = Number(value ?? 3001);
+    CLIENT_ORIGIN: z.url().default('http://localhost:5173'),
 
-    if (!Number.isInteger(port) || port < 1 || port > 65535) {
-        throw new Error('PORT must be an integer between 1 and 65535');
-    }
+    NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+});
 
-    return port;
-};
+const result = envSchema.safeParse(process.env);
 
-export const env: Environment = {
-    port: parsePort(process.env.PORT),
-    clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173',
+if (!result.success) {
+    const errors = result.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('\n');
+
+    throw new Error(`Invalid environment configuration:\n${errors}`);
+}
+
+export const env = {
+    port: result.data.PORT,
+    clientOrigin: result.data.CLIENT_ORIGIN,
+    nodeEnv: result.data.NODE_ENV,
 };
