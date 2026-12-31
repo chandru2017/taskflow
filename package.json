@@ -1,0 +1,34 @@
+{
+  "name": "taskflow-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @taskflow/client --filter @taskflow/server dev",
+    "dev:client": "pnpm --filter @taskflow/client dev",
+    "dev:server": "pnpm --filter @taskflow/server dev",
+    "build": "pnpm --filter @taskflow/client build && pnpm --filter @taskflow/server build",
+    "typecheck": "pnpm --filter @taskflow/client typecheck && pnpm --filter @taskflow/server typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "latest",
+    "@commitlint/config-conventional": "latest",
+    "@eslint/js": "latest",
+    "eslint": "latest",
+    "eslint-config-prettier": "latest",
+    "eslint-plugin-react-hooks": "latest",
+    "eslint-plugin-react-refresh": "latest",
+    "globals": "latest",
+    "husky": "latest",
+    "lint-staged": "latest",
+    "prettier": "latest",
+    "typescript": "5.9.3",
+    "typescript-eslint": "latest"
+  }
+}
