@@ -7,6 +7,8 @@ const envSchema = z.object({
     CLIENT_ORIGIN: z.url().default('http://localhost:5173'),
 
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+
+    DATABASE_URL: z.url(),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -21,4 +23,5 @@ export const env = {
     port: result.data.PORT,
     clientOrigin: result.data.CLIENT_ORIGIN,
     nodeEnv: result.data.NODE_ENV,
+    databaseUrl: result.data.DATABASE_URL,
 };
