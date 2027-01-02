@@ -1,6 +1,7 @@
 import express, { type Express } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
@@ -23,6 +24,7 @@ export const createApp = (): Express => {
     );
 
     app.use(express.json());
+    app.use(cookieParser());
     app.use(requestLogger);
 
     app.use('/api', apiRateLimiter, apiRouter);

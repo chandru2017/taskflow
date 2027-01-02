@@ -9,6 +9,9 @@ const envSchema = z.object({
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 
     DATABASE_URL: z.url(),
+
+    JWT_ACCESS_SECRET: z.string().min(32),
+    JWT_REFRESH_SECRET: z.string().min(32),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -24,4 +27,6 @@ export const env = {
     clientOrigin: result.data.CLIENT_ORIGIN,
     nodeEnv: result.data.NODE_ENV,
     databaseUrl: result.data.DATABASE_URL,
+    jwtAccessSecret: result.data.JWT_ACCESS_SECRET,
+    jwtRefreshSecret: result.data.JWT_REFRESH_SECRET,
 };
